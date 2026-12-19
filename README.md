@@ -20,3 +20,6 @@ python train.py
 
 # Run the live drawing app (coming soon)
 python app.py
+```
+
+## AI did app.py
