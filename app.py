@@ -88,8 +88,24 @@ class App:
             pct.config(text="0%", fg="#94a3b8")
 
     def predict(self) -> None:
-        small = self.img.resize((28, 28), Image.Resampling.LANCZOS)
-        x = self.tfm(small).unsqueeze(0).to(self.device)
+        bbox = self.img.getbbox()
+        if bbox is None:
+            return
+
+        cropped = self.img.crop(bbox)
+        w, h = cropped.size
+
+        scale = 20.0 / max(w, h)
+        new_w = max(1, int(round(w * scale)))
+        new_h = max(1, int(round(h * scale)))
+        resized = cropped.resize((new_w, new_h), Image.Resampling.LANCZOS)
+
+        canvas_28 = Image.new("L", (28, 28), 0)
+        paste_x = (28 - new_w) // 2
+        paste_y = (28 - new_h) // 2
+        canvas_28.paste(resized, (paste_x, paste_y))
+
+        x = self.tfm(canvas_28).unsqueeze(0).to(self.device)
         with torch.no_grad():
             probs = torch.softmax(self.model(x), dim=1).squeeze(0)
 

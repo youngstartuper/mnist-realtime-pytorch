@@ -54,4 +54,4 @@ if __name__ == '__main__':
         print(f'Epoch {epoch + 1}\n{'-' * 15}')
         train(train_dataloader, model, loss_fn, optimizer)
         test(test_dataloader, model, loss_fn)
-    # torch.save(model.state_dict(), 'model_weights.pth')
+    torch.save(model.state_dict(), 'mnist.pth')
