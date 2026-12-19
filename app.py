@@ -37,7 +37,7 @@ class App:
         self.canvas.bind("<ButtonRelease-1>", self.reset_pos)
 
         tk.Button(
-            left, text="Очистить", command=self.clear,
+            left, text="Clear", command=self.clear,
             bg=CARD, fg=FG, relief="flat", padx=14, pady=8, font=("Segoe UI", 10, "bold")
         ).pack(fill="x", pady=(10, 0))
 
@@ -46,7 +46,7 @@ class App:
 
         self.hero = tk.Label(right, text="—", bg=CARD, fg=ACCENT, font=("Segoe UI", 36, "bold"))
         self.hero.pack()
-        self.conf = tk.Label(right, text="Нарисуй цифру", bg=CARD, fg="#94a3b8", font=("Segoe UI", 10))
+        self.conf = tk.Label(right, text="Draw a digit", bg=CARD, fg="#94a3b8", font=("Segoe UI", 10))
         self.conf.pack(pady=(0, 10))
 
         self.bars, self.pcts = [], []
@@ -82,7 +82,7 @@ class App:
         self.canvas.delete("all")
         self.reset_img()
         self.hero.config(text="—")
-        self.conf.config(text="Нарисуй цифру")
+        self.conf.config(text="Draw a digit")
         for (bar, rect), pct in zip(self.bars, self.pcts):
             bar.coords(rect, 0, 0, 0, 12)
             pct.config(text="0%", fg="#94a3b8")
@@ -111,7 +111,7 @@ class App:
 
         best = int(probs.argmax().item())
         self.hero.config(text=str(best))
-        self.conf.config(text=f"уверенность {probs[best].item() * 100:.1f}%")
+        self.conf.config(text=f"confidence {probs[best].item() * 100:.1f}%")
 
         for d, ((bar, rect), pct) in enumerate(zip(self.bars, self.pcts)):
             p = float(probs[d].item())
