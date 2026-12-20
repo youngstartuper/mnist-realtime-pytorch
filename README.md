@@ -1,25 +1,24 @@
 # Real-Time MNIST Digit Recognizer (PyTorch)
 
-An interactive handwritten digit recognition project built from scratch using PyTorch, trained locally on an RTX 5070 GPU.
+An interactive handwritten digit recognition project built with PyTorch and trained locally on an RTX 5070 GPU, achieving **~99% test accuracy**.
 
 ## Project Structure
-- `model.py` — CNN architecture (`nn.Module` with `Conv2d` + `BatchNorm2d`)
+- `model.py` — 2-layer CNN architecture (`Conv2d` + `BatchNorm2d` + `MaxPool2d` + `Dropout`)
 - `train.py` — MNIST training & evaluation pipeline
-- `app.py` — Real-time drawing canvas for live inference *(in progress)*
+- `app.py` — Real-time drawing canvas for live inference
 
-## Roadmap
-- [x] Repository & `.gitignore` setup
-- [x] Model architecture (`model.py`)
-- [ ] Training & accuracy benchmark (`train.py`)
-- [ ] Real-time drawing UI (`app.py`)
-
-## Usage
+## Setup
 ```bash
-# Train the model and save weights (mnist.pth)
+git clone https://github.com/youngstartuper/mnist-realtime-pytorch.git
+cd mnist-realtime-pytorch
+pip install -r requirements.txt
+Pretrained Weights
+Download the pretrained mnist.pth (trained on RTX 5070, ~99% accuracy) from the Releases page and place it in the project root folder.
+Usage
+# Optional: train the model yourself
 python train.py
 
-# Run the live drawing app (coming soon)
+# Launch the real-time drawing app
 python app.py
-```
 
-## AI did app.py
+Note: The CNN architecture (model.py) and training pipeline (train.py) were written from scratch; AI assistance was used for the GUI boilerplate in app.py.
